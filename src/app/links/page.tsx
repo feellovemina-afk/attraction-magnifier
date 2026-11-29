@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 // 🎬 最新の動画のつづき（TikTok を出すたびに、ここだけ差し替える）
 const featured = {
   label: "最新の動画のつづき",
-  title: "「好きな人いるの？」と聞かれたら",
-  desc: "答える前に知っておきたい、彼の心理（無料コラム）",
-  href: "/columns/sukinahito-iruno-psychology",
+  title: "マッチングアプリの彼を、ご飯に誘うなら",
+  desc: "「彼の話から誘う」と、なぜ伝わりやすいの？（無料コラム）",
+  href: "/columns/matching-app-gohan-sasoikata",
 };
 
 const links = [
