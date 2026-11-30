@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Zen_Maru_Gothic, Playfair_Display } from "next/font/google";
+import { Zen_Maru_Gothic } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { siteConfig } from "@/data/site-config";
@@ -13,11 +14,16 @@ const zenMaru = Zen_Maru_Gothic({
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+// Playfair Display（英字）は、サイトの中に置いたファイルから読む。
+// ビルドのたびに Google から取りに行くと、取得の失敗でデプロイが止まることがあったため（2026-11-30）。
+// ファイルは Google Fonts の latin サブセット（可変フォント・太さ 400〜900・SIL Open Font License）。
+const playfair = localFont({
+  src: "./fonts/PlayfairDisplay-latin.woff2",
+  weight: "400 900",
+  style: "normal",
   variable: "--font-playfair",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {
