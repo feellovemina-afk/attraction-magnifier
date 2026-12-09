@@ -112,8 +112,8 @@ export function QuizContainer() {
           <h3 className="text-lg font-bold text-charcoal mb-4">📖 あなたへのおすすめコラム</h3>
           {resultType === "avoidant" && (
             <Link href="/columns/avoidant-attachment-guide" className="block p-4 rounded-xl bg-cream hover:bg-gold-light/30 transition-colors">
-              <p className="font-bold text-charcoal">彼が脈なしサインを出す本当の理由</p>
-              <p className="text-sm text-charcoal/50 mt-1">回避型の彼の心理と具体的な接し方を解説</p>
+              <p className="font-bold text-charcoal">急に冷たくなった彼は、脈なし？</p>
+              <p className="text-sm text-charcoal/50 mt-1">回避型という見方と、接し方のヒント</p>
             </Link>
           )}
           {resultType === "anxious" && (
@@ -130,7 +130,7 @@ export function QuizContainer() {
           )}
           {resultType === "fearful" && (
             <Link href="/columns/avoidant-attachment-guide" className="block p-4 rounded-xl bg-cream hover:bg-gold-light/30 transition-colors">
-              <p className="font-bold text-charcoal">彼が脈なしサインを出す本当の理由</p>
+              <p className="font-bold text-charcoal">急に冷たくなった彼は、脈なし？</p>
               <p className="text-sm text-charcoal/50 mt-1">恐れ型と回避型は似た部分が多い。まずここから</p>
             </Link>
           )}
