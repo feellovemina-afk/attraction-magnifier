@@ -11,7 +11,7 @@ interface LineChatProps {
 
 export function LineChat({ label, messages }: LineChatProps) {
   return (
-    <div className="my-6">
+    <div className="not-prose my-6">
       {label && (
         <p className="text-sm font-bold text-charcoal/60 mb-2 text-center">{label}</p>
       )}
@@ -44,7 +44,7 @@ interface LineChatCompareProps {
 
 export function LineChatCompare({ good, bad }: LineChatCompareProps) {
   return (
-    <div className="my-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="not-prose my-8 grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
         <p className="text-center text-sm font-bold text-pink-dark mb-2">⭕ {good.label}</p>
         <div className="bg-[#8CAAB9] rounded-2xl p-4 space-y-3 shadow-md">

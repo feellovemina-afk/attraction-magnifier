@@ -9,7 +9,7 @@ import type { ComponentPropsWithoutRef } from "react";
 // 表: スマホでは横にスクロールできるように包む
 function MdxTable(props: ComponentPropsWithoutRef<"table">) {
   return (
-    <div className="my-6 overflow-x-auto rounded-xl border border-pink-light bg-white/70">
+    <div className="not-prose my-6 overflow-x-auto rounded-xl border border-pink-light bg-white/70">
       <table className="w-full min-w-[32rem] border-collapse text-sm leading-relaxed" {...props} />
     </div>
   );

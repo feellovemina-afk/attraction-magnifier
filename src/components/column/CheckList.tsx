@@ -12,7 +12,7 @@ export function CheckList({ title, items }: CheckListProps) {
   const count = checked.filter(Boolean).length;
 
   return (
-    <div className="my-8 watercolor-card p-6">
+    <div className="not-prose my-8 watercolor-card p-6">
       <p className="font-bold text-charcoal mb-4">{title}</p>
       <div className="space-y-3">
         {items.map((item, i) => (

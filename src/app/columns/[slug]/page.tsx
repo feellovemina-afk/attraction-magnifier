@@ -76,7 +76,7 @@ export default async function ColumnPage({ params }: Props) {
       </header>
 
       {/* Article Body */}
-      <div className="prose prose-lg max-w-none
+      <div className="prose max-w-none
         prose-headings:text-charcoal prose-headings:font-bold
         prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:border-l-4 prose-h2:border-pink prose-h2:pl-4
         prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-3
@@ -85,6 +85,7 @@ export default async function ColumnPage({ params }: Props) {
         prose-strong:text-charcoal
         prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:bg-cream prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-lg prose-blockquote:not-italic
         prose-li:text-charcoal/80
+        [&_blockquote_p]:before:content-none [&_blockquote_p]:after:content-none
       ">
         <MDXRemote
           source={column.content}

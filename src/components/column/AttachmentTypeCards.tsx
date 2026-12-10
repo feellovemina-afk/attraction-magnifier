@@ -27,7 +27,7 @@ const types = [
 
 export function AttachmentTypeCards() {
   return (
-    <div className="my-8 grid grid-cols-2 gap-3">
+    <div className="not-prose my-8 grid grid-cols-2 gap-3">
       {types.map((type) => (
         <div
           key={type.name}

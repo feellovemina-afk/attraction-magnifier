@@ -6,7 +6,7 @@ interface SummaryBoxProps {
 export function SummaryBox({ items, children }: SummaryBoxProps) {
   if (children) {
     return (
-      <div className="my-8 watercolor-card p-6 border-l-4 border-pink">
+      <div className="not-prose my-8 watercolor-card p-6 border-l-4 border-pink">
         <p className="text-sm font-bold text-pink-dark mb-3">📖 この記事でわかること</p>
         <div className="text-sm text-charcoal/70 space-y-2">{children}</div>
       </div>
@@ -14,7 +14,7 @@ export function SummaryBox({ items, children }: SummaryBoxProps) {
   }
 
   return (
-    <div className="my-8 watercolor-card p-6 border-l-4 border-pink">
+    <div className="not-prose my-8 watercolor-card p-6 border-l-4 border-pink">
       <p className="text-sm font-bold text-pink-dark mb-3">📖 この記事でわかること</p>
       <ul className="space-y-2">
         {(items || []).map((item, i) => (
