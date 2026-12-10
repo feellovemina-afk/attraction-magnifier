@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import { getColumnBySlug, getAllColumnSlugs, getAllColumns } from "@/lib/columns";
 import { columnMdxComponents } from "@/components/column/mdx-components";
 import { RelatedArticles } from "@/components/column/RelatedArticles";
@@ -85,7 +86,16 @@ export default async function ColumnPage({ params }: Props) {
         prose-blockquote:border-l-4 prose-blockquote:border-gold prose-blockquote:bg-cream prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-lg prose-blockquote:not-italic
         prose-li:text-charcoal/80
       ">
-        <MDXRemote source={column.content} components={columnMdxComponents} />
+        <MDXRemote
+          source={column.content}
+          components={columnMdxComponents}
+          options={{
+            mdxOptions: {
+              // 表（| … |）を表として出す。「~」1つでは取り消し線にしない
+              remarkPlugins: [[remarkGfm, { singleTilde: false }]],
+            },
+          }}
+        />
       </div>
 
       {/* Author Profile */}
