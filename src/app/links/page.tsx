@@ -1,19 +1,15 @@
 import Link from "next/link";
 import { siteConfig } from "@/data/site-config";
 import type { Metadata } from "next";
+import { pickFeatured, pastFollowUps } from "@/data/video-followups";
 
 export const metadata: Metadata = {
   title: "Links | Attraction Magnifier",
   description: "Attraction Magnifierの全コンテンツへのリンク。診断・コラム・SNS・お悩み相談はこちらから。",
 };
 
-// 🎬 最新の動画のつづき（TikTok を出すたびに、ここだけ差し替える）
-const featured = {
-  label: "最新の動画のつづき",
-  title: "彼から「今度ご飯でも行かない？」と来たら",
-  desc: "そのまま使える返事を5つ、まとめました（無料の note）",
-  href: "https://note.com/attract_mag/n/n189f92c13580",
-};
+// 🎬 一番上のカードは src/data/video-followups.ts の予定表から、時刻で自動に切りかわる
+export const revalidate = 300;
 
 const links = [
   {
@@ -64,6 +60,8 @@ const links = [
 ];
 
 export default function LinksPage() {
+  const featured = pickFeatured(new Date());
+  const past = pastFollowUps.filter((p) => p.href !== featured.href).slice(0, 4);
   return (
     <div className="min-h-screen bg-gradient-to-b from-pink-light/30 via-cream to-gold/10 flex flex-col items-center px-4 py-12">
       <img
@@ -83,10 +81,28 @@ export default function LinksPage() {
           <span className="inline-block text-[11px] font-bold text-white bg-pink-dark rounded-full px-3 py-0.5">
             🎬 {featured.label}
           </span>
-          <p className="font-bold text-base mt-2 text-charcoal">{featured.title}</p>
-          <p className="text-xs mt-1 text-charcoal/60">{featured.desc}</p>
+          <p className="font-bold text-base mt-2 text-charcoal text-balance">{featured.title}</p>
+          <p className="text-xs mt-1 text-charcoal/60 text-balance">{featured.desc}</p>
           <p className="text-xs mt-2 font-bold text-pink-dark">読む →</p>
         </Link>
+        <div className="w-full rounded-2xl px-4 py-3 bg-white/70 border border-pink/30">
+          <p className="text-[11px] font-bold text-charcoal/50 text-center mb-1">これまでの動画のつづき</p>
+          <ul className="divide-y divide-pink/20">
+            {past.map((p) => (
+              <li key={p.href}>
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-2 py-2 text-sm text-charcoal hover:text-pink-dark"
+                >
+                  <span>{p.title}</span>
+                  <span className="text-pink-dark text-xs shrink-0">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
         {links.map((link) => {
           const Tag = link.external ? "a" : Link;
           const extraProps = link.external
