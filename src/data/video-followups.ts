@@ -29,6 +29,13 @@ export const videoFollowUps: VideoFollowUp[] = [
     href: "https://note.com/attract_mag/n/nbbec27aeef55",
   },
   {
+    from: "2026-12-22T21:30:00+09:00", // 22本目: 彼が「電話していい？」と送ってくる理由（note は 12/22 21:00 に予約公開）
+    label: "最新の動画のつづき",
+    title: "彼から「電話していい？」と来たら",
+    desc: "そのまま使える返事を5つ、まとめました（無料の note）",
+    href: "https://note.com/attract_mag/n/n90db57c82964",
+  },
+  {
     from: "2026-12-23T21:30:00+09:00", // 23本目: 彼が「年末は忙しくて」と送ってくる理由と返し方3つ
     label: "最新の動画のつづき",
     title: "年末年始、彼からLINEが来ないとき",
