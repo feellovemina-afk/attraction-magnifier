@@ -49,6 +49,13 @@ export const videoFollowUps: VideoFollowUp[] = [
     desc: "そのまま使える返事を5つ、まとめました（無料の note）",
     href: "https://note.com/attract_mag/n/nca92edba71d7",
   },
+  {
+    from: "2026-12-26T21:30:00+09:00", // 26本目: 付き合ってない彼が「初詣行かない？」と送ってくる理由と返し方3つ（note は 12/26 21:00 に予約公開）
+    label: "最新の動画のつづき",
+    title: "彼から「初詣行かない？」と来たら",
+    desc: "そのまま使える返事を5つ、まとめました（無料の note）",
+    href: "https://note.com/attract_mag/n/n2ab24a638a48",
+  },
 ];
 
 /** これまでの動画のつづき（新しい順）。一番上のカードと同じ行は、画面では出さない */
