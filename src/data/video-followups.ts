@@ -54,6 +54,7 @@ export const videoFollowUps: VideoFollowUp[] = [
 /** これまでの動画のつづき（新しい順）。一番上のカードと同じ行は、画面では出さない */
 export const pastFollowUps: { title: string; href: string }[] = [
   { title: "年末年始、彼からLINEが来ないとき", href: "https://note.com/attract_mag/n/n2c202f7ff518" },
+  { title: "彼から「電話していい？」と来たら", href: "https://note.com/attract_mag/n/n90db57c82964" },
   { title: "彼の返事が「うん」だけのとき", href: "https://note.com/attract_mag/n/n62bc9575a80a" },
   { title: "彼から「おつかれ」と来たら", href: "https://note.com/attract_mag/n/nbbec27aeef55" },
   { title: "彼から「何してる？」と来たら", href: "https://note.com/attract_mag/n/nc6149b16aec3" },
