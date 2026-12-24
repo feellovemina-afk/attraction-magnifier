@@ -42,6 +42,13 @@ export const videoFollowUps: VideoFollowUp[] = [
     desc: "待つ？送る？そのまま使える一通を5つ（無料の note）",
     href: "https://note.com/attract_mag/n/n2c202f7ff518",
   },
+  {
+    from: "2026-12-24T21:30:00+09:00", // 24本目: 彼が「メリークリスマス」と送ってくる理由と返し方3つ（note は 12/24 21:00 に予約公開）
+    label: "最新の動画のつづき",
+    title: "彼から「メリークリスマス」と来たら",
+    desc: "そのまま使える返事を5つ、まとめました（無料の note）",
+    href: "https://note.com/attract_mag/n/nca92edba71d7",
+  },
 ];
 
 /** これまでの動画のつづき（新しい順）。一番上のカードと同じ行は、画面では出さない */
