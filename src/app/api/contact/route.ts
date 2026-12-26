@@ -1,68 +1,52 @@
 import { NextResponse } from "next/server";
 
-const SLACK_WEBHOOK_URL = process.env.SLACK_WEBHOOK_URL || "";
+// お悩み相談の届け先（Google Apps Script のウェブアプリ）。
+// 受け取った内容を Gmail に送り、スプレッドシートにも1行残す。
+// URL は環境変数 CONTACT_WEBHOOK_URL に入れる（コードには書かない）。
+const CONTACT_WEBHOOK_URL = process.env.CONTACT_WEBHOOK_URL || "";
+
+const MAX_NICKNAME = 50;
+const MAX_CATEGORY = 30;
+const MAX_MESSAGE = 5000;
+
+function clean(value: unknown, max: number): string {
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, max);
+}
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { nickname, category, message } = body;
+    const nickname = clean(body.nickname, MAX_NICKNAME) || "匿名さん";
+    const category = clean(body.category, MAX_CATEGORY) || "未選択";
+    const message = clean(body.message, MAX_MESSAGE);
 
-    if (!message || message.trim().length === 0) {
+    if (!message) {
       return NextResponse.json({ error: "メッセージを入力してください" }, { status: 400 });
     }
 
-    // Send to Slack
-    if (SLACK_WEBHOOK_URL) {
-      const slackPayload = {
-        blocks: [
-          {
-            type: "header",
-            text: {
-              type: "plain_text",
-              text: "💌 新しいお悩みが届きました！",
-              emoji: true,
-            },
-          },
-          {
-            type: "section",
-            fields: [
-              {
-                type: "mrkdwn",
-                text: `*👤 ニックネーム:*\n${nickname || "匿名さん"}`,
-              },
-              {
-                type: "mrkdwn",
-                text: `*📂 カテゴリ:*\n${category || "未選択"}`,
-              },
-            ],
-          },
-          {
-            type: "section",
-            text: {
-              type: "mrkdwn",
-              text: `*💬 お悩み:*\n${message}`,
-            },
-          },
-          {
-            type: "context",
-            elements: [
-              {
-                type: "mrkdwn",
-                text: `📅 ${new Date().toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}`,
-              },
-            ],
-          },
-          {
-            type: "divider",
-          },
-        ],
-      };
+    // 届け先が決まっていないときは「受け取りました」と出さない
+    if (!CONTACT_WEBHOOK_URL) {
+      console.error("contact: CONTACT_WEBHOOK_URL is not set");
+      return NextResponse.json({ error: "送信に失敗しました" }, { status: 500 });
+    }
 
-      await fetch(SLACK_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(slackPayload),
-      });
+    const res = await fetch(CONTACT_WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nickname, category, message }),
+      redirect: "follow",
+    });
+
+    let delivered = false;
+    if (res.ok) {
+      const result = await res.json().catch(() => null);
+      delivered = result?.ok === true;
+    }
+
+    if (!delivered) {
+      console.error("contact: delivery failed", res.status);
+      return NextResponse.json({ error: "送信に失敗しました" }, { status: 502 });
     }
 
     return NextResponse.json({ success: true });
